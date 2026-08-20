@@ -2,6 +2,7 @@ import {buildDatabase} from './db/build.js';
 import {ingestAllShowdown, ingestShowdown} from './ingest/showdown.js';
 import {ingestSmogon, ingestSmogonBatch} from './ingest/smogon.js';
 import {exportAi} from './export/ai.js';
+import {exportCompactKnowledge} from './export/compact-knowledge.js';
 
 function option(name: string): string | undefined {
   const index = process.argv.indexOf(`--${name}`);
@@ -52,6 +53,10 @@ async function main(): Promise<void> {
     console.log(await exportAi({...(option('generation')?{generation:Number(option('generation'))}:{}),...(option('format')?{format:option('format')!}:{}),...(option('month')?{month:option('month')!}:{}),...(cutoff?{cutoff:Number(cutoff)}:{}),allMechanics:process.argv.includes('--all-mechanics')}));
     return;
   }
+  if (command === 'export-knowledge') {
+    console.log(await exportCompactKnowledge());
+    return;
+  }
   if (command === 'sync') {
     await ingestShowdown(generation);
     const snapshot = await ingestSmogon({month: required('month'), format: required('format'), cutoff: Number(required('cutoff'))});
@@ -59,7 +64,7 @@ async function main(): Promise<void> {
     console.log(await buildDatabase(generation));
     return;
   }
-  throw new Error('Usage: showdown [--generation 9] | showdown-all | smogon ... | smogon-batch --manifest FILE | build | export-ai | sync ...');
+  throw new Error('Usage: showdown [--generation 9] | showdown-all | smogon ... | smogon-batch --manifest FILE | build | export-ai | export-knowledge | sync ...');
 }
 
 main().catch(error => {

@@ -4,5 +4,7 @@ data/raw/
 data/normalized/
 data/exports/
 data/battlelab.sqlite*
+ai-data/showdown/*
+ai-data/champions/*
 *.log
 .env
