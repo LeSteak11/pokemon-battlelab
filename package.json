@@ -1,0 +1,31 @@
+{
+  "name": "pokemon-battlelab",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Offline-first competitive Pokemon data pipeline and battle analysis lab",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "data:showdown": "tsx src/cli.ts showdown",
+    "data:smogon": "tsx src/cli.ts smogon",
+    "data:build": "tsx src/cli.ts build",
+    "data:check": "tsx src/validate.ts",
+    "data:sync": "tsx src/cli.ts sync",
+    "typecheck": "tsc --noEmit",
+    "test": "node --import tsx --test test/**/*.test.ts"
+  },
+  "dependencies": {
+    "@pkmn/data": "0.10.11",
+    "@pkmn/dex": "0.10.11",
+    "better-sqlite3": "13.0.3",
+    "zod": "^4.1.5"
+  },
+  "devDependencies": {
+    "@types/better-sqlite3": "^7.6.13",
+    "@types/node": "^22.18.0",
+    "tsx": "4.23.12",
+    "typescript": "7.0.2"
+  }
+}

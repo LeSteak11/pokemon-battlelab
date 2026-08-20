@@ -1,0 +1,7 @@
+node_modules/
+dist/
+data/raw/
+data/normalized/
+data/battlelab.sqlite*
+*.log
+.env
