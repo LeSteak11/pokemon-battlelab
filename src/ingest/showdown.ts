@@ -7,6 +7,11 @@ import type {MechanicsManifest} from '../types.js';
 
 type JsonRecord = Record<string, unknown>;
 
+export function isAvailableInGeneration(entry: {exists:boolean;gen?:number;isNonstandard?:unknown}, generation:number): boolean {
+  return entry.exists && (entry.gen === undefined || entry.gen <= generation) && entry.isNonstandard !== 'Future';
+}
+export function abilitiesForGeneration<T extends object>(abilities:T,generation:number):T|Record<string,never>{return generation<3?{}:abilities;}
+
 function plain<T>(value: T): T {
   return JSON.parse(JSON.stringify(value)) as T;
 }
@@ -18,7 +23,8 @@ export async function ingestShowdown(generation = 9): Promise<MechanicsManifest>
 
   const dex = Dex.forGen(generation);
   const output = path.join(paths.normalized, 'mechanics', `gen${generation}`);
-  const species = dex.species.all().filter(entry => entry.exists).map(entry => ({
+  const available = (entry: {exists:boolean;gen?:number;isNonstandard?:unknown}): boolean => isAvailableInGeneration(entry,generation);
+  const species = dex.species.all().filter(available).map(entry => ({
     id: entry.id,
     name: entry.name,
     num: entry.num,
@@ -26,7 +32,7 @@ export async function ingestShowdown(generation = 9): Promise<MechanicsManifest>
     baseSpecies: entry.baseSpecies,
     forme: entry.forme,
     types: entry.types,
-    abilities: entry.abilities,
+    abilities: abilitiesForGeneration(entry.abilities,generation),
     baseStats: entry.baseStats,
     weightkg: entry.weightkg,
     prevo: entry.prevo || null,
@@ -39,11 +45,12 @@ export async function ingestShowdown(generation = 9): Promise<MechanicsManifest>
   }));
   // Typed Hidden Power variants intentionally share Move#id, while the raw table
   // keys are unique. Preserve those canonical lookup keys for database identity.
-  const moves = Object.keys(dex.data.Moves).map(id => ({...plain(dex.moves.get(id)), id})).filter(entry => entry.exists);
-  const items = dex.items.all().filter(entry => entry.exists).map(entry => plain(entry));
-  const abilities = dex.abilities.all().filter(entry => entry.exists).map(entry => plain(entry));
-  const types = dex.types.all().filter(entry => entry.exists).map(entry => plain(entry));
+  const moves = Object.keys(dex.data.Moves).map(id => ({...plain(dex.moves.get(id)), id})).filter(available);
+  const items = dex.items.all().filter(available).map(entry => plain(entry));
+  const abilities = generation < 3 ? [] : dex.abilities.all().filter(available).map(entry => plain(entry));
+  const types = dex.types.all().filter(available).map(entry => plain(entry));
   const conditions = Object.entries(dex.data.Conditions).map(([id, value]) => ({id, ...plain(value)}));
+  const natures = generation < 3 ? [] : dex.natures.all().filter(available).map(entry => plain(entry));
 
   const learnsets: JsonRecord[] = [];
   for (const entry of species) {
@@ -58,7 +65,7 @@ export async function ingestShowdown(generation = 9): Promise<MechanicsManifest>
     });
   }
 
-  const datasets: Record<string, unknown[]> = {species, moves, items, abilities, types, conditions, learnsets};
+  const datasets: Record<string, unknown[]> = {species, moves, items, abilities, types, conditions, natures, learnsets};
   const files: Record<string, string> = {};
   const counts: Record<string, number> = {};
   for (const [name, data] of Object.entries(datasets)) {
@@ -81,4 +88,10 @@ export async function ingestShowdown(generation = 9): Promise<MechanicsManifest>
   };
   await writeJsonAtomic(path.join(output, 'manifest.json'), manifest);
   return manifest;
+}
+
+export async function ingestAllShowdown(): Promise<MechanicsManifest[]> {
+  const manifests: MechanicsManifest[] = [];
+  for (let generation = 1; generation <= 9; generation++) manifests.push(await ingestShowdown(generation));
+  return manifests;
 }

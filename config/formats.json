@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "formats": [
+    {"id":"gen9ou","showdownId":"gen9ou","generation":9,"gameType":"singles","category":"smogon","defaultCutoff":1695,"level":100,"enabled":true,"notes":"Current Generation 9 OU.","aliases":["sv-ou"],"groups":["current"]},
+    {"id":"gen9ubers","showdownId":"gen9ubers","generation":9,"gameType":"singles","category":"smogon","defaultCutoff":1695,"level":100,"enabled":true,"notes":"Current Generation 9 Ubers.","groups":["current"]},
+    {"id":"gen9uu","showdownId":"gen9uu","generation":9,"gameType":"singles","category":"smogon","defaultCutoff":1695,"level":100,"enabled":true,"notes":"Current Generation 9 UU.","groups":["current"]},
+    {"id":"gen9ru","showdownId":"gen9ru","generation":9,"gameType":"singles","category":"smogon","defaultCutoff":1695,"level":100,"enabled":true,"notes":"Current Generation 9 RU.","groups":["current"]},
+    {"id":"gen9nationaldex","showdownId":"gen9nationaldex","generation":9,"gameType":"singles","category":"national-dex","defaultCutoff":1695,"level":100,"enabled":true,"notes":"National Dex singles; mechanics and legality differ from cartridge Gen 9.","aliases":["natdex"],"groups":["current"]},
+    {"id":"gen9doublesou","showdownId":"gen9doublesou","generation":9,"gameType":"doubles","category":"smogon","defaultCutoff":1825,"level":100,"enabled":true,"notes":"Current Generation 9 Doubles OU.","groups":["current"]},
+    {"id":"gen1ou","showdownId":"gen1ou","generation":1,"gameType":"singles","category":"historical","defaultCutoff":1695,"level":100,"enabled":true,"notes":"Generation 1 OU.","groups":["historical"]},
+    {"id":"gen2ou","showdownId":"gen2ou","generation":2,"gameType":"singles","category":"historical","defaultCutoff":1695,"level":100,"enabled":true,"notes":"Generation 2 OU.","groups":["historical"]},
+    {"id":"gen3ou","showdownId":"gen3ou","generation":3,"gameType":"singles","category":"historical","defaultCutoff":1695,"level":100,"enabled":true,"notes":"Generation 3 OU.","groups":["historical"]},
+    {"id":"gen4ou","showdownId":"gen4ou","generation":4,"gameType":"singles","category":"historical","defaultCutoff":1695,"level":100,"enabled":true,"notes":"Generation 4 OU.","groups":["historical"]},
+    {"id":"gen5ou","showdownId":"gen5ou","generation":5,"gameType":"singles","category":"historical","defaultCutoff":1695,"level":100,"enabled":true,"notes":"Generation 5 OU.","groups":["historical"]},
+    {"id":"gen6ou","showdownId":"gen6ou","generation":6,"gameType":"singles","category":"historical","defaultCutoff":1695,"level":100,"enabled":true,"notes":"Generation 6 OU.","groups":["historical"]},
+    {"id":"gen7ou","showdownId":"gen7ou","generation":7,"gameType":"singles","category":"historical","defaultCutoff":1695,"level":100,"enabled":true,"notes":"Generation 7 OU.","groups":["historical"]},
+    {"id":"gen8ou","showdownId":"gen8ou","generation":8,"gameType":"singles","category":"historical","defaultCutoff":1695,"level":100,"enabled":true,"notes":"Generation 8 OU.","groups":["historical"]}
+  ]
+}

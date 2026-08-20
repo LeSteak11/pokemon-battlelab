@@ -9,16 +9,21 @@
   },
   "scripts": {
     "data:showdown": "tsx src/cli.ts showdown",
+    "data:showdown-all": "tsx src/cli.ts showdown-all",
     "data:smogon": "tsx src/cli.ts smogon",
+    "data:smogon-batch": "tsx src/cli.ts smogon-batch",
     "data:build": "tsx src/cli.ts build",
+    "data:export-ai": "tsx src/cli.ts export-ai",
     "data:check": "tsx src/validate.ts",
     "data:sync": "tsx src/cli.ts sync",
+    "benchmark": "tsx src/benchmark.ts",
     "typecheck": "tsc --noEmit",
     "test": "node --import tsx --test test/**/*.test.ts"
   },
   "dependencies": {
     "@pkmn/data": "0.10.11",
     "@pkmn/dex": "0.10.11",
+    "@pkmn/sim": "^0.10.11",
     "better-sqlite3": "13.0.3",
     "zod": "^4.1.5"
   },

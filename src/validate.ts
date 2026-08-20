@@ -17,8 +17,13 @@ try {
     learnsetSources: (db.prepare('SELECT COUNT(*) AS count FROM learnset_sources').get() as {count: number}).count,
     snapshots: (db.prepare('SELECT COUNT(*) AS count FROM stat_snapshots').get() as {count: number}).count,
     distributions: (db.prepare('SELECT COUNT(*) AS count FROM set_distributions').get() as {count: number}).count,
+    generations: (db.prepare('SELECT COUNT(DISTINCT generation) AS count FROM species').get() as {count: number}).count,
+    formats: (db.prepare('SELECT COUNT(*) AS count FROM formats').get() as {count: number}).count,
+    formatRules: (db.prepare('SELECT COUNT(*) AS count FROM format_rules').get() as {count: number}).count,
+    teammates: (db.prepare('SELECT COUNT(*) AS count FROM teammate_associations').get() as {count: number}).count,
+    counters: (db.prepare('SELECT COUNT(*) AS count FROM counter_matchups').get() as {count: number}).count,
   };
-  if (integrity !== 'ok' || foreignKeys.length || invalidProbabilities.length) {
+  if (integrity !== 'ok' || foreignKeys.length || invalidProbabilities.length || counts.generations !== 9) {
     throw new Error(JSON.stringify({integrity, foreignKeys, invalidProbabilities}, null, 2));
   }
   console.log({ok: true, ...counts});
